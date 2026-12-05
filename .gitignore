@@ -1,0 +1,10 @@
+# Secrets - never commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Built database file (recreated from data/sample_db.sql)
+data/*.db
