@@ -3,6 +3,7 @@
 import re
 
 from groq import Groq
+from groq.types.chat import ChatCompletionMessageParam
 
 from app.config import GROQ_API_KEY, MODEL, load_system_prompt
 
@@ -27,7 +28,7 @@ class ModelReplyError(Exception):
     """The model's reply was empty or cut off, so there is no query to run."""
 
 
-def start_conversation(question: str, schema: str) -> list[dict]:
+def start_conversation(question: str, schema: str) -> list[ChatCompletionMessageParam]:
     """First messages for a question: system prompt + schema + the user's question."""
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -35,7 +36,7 @@ def start_conversation(question: str, schema: str) -> list[dict]:
     ]
 
 
-def add_error_feedback(messages: list[dict], failed_sql: str, error: str) -> None:
+def add_error_feedback(messages: list[ChatCompletionMessageParam], failed_sql: str, error: str) -> None:
     """Tell the model its query failed, so the next attempt can fix it."""
     if failed_sql:  # an empty reply has nothing to show back
         messages.append({"role": "assistant", "content": failed_sql})
@@ -44,7 +45,7 @@ def add_error_feedback(messages: list[dict], failed_sql: str, error: str) -> Non
     )
 
 
-def generate_sql(messages: list[dict]) -> str:
+def generate_sql(messages: list[ChatCompletionMessageParam]) -> str:
     """Send the conversation to the model and return its reply (SQL, NOT_ALLOWED or NOT_AVAILABLE).
 
     Raises ModelReplyError if the reply is empty or was cut off by the token limit.
