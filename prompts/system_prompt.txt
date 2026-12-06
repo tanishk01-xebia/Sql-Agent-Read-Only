@@ -11,6 +11,11 @@ Reply with exactly one of these, and nothing else (no explanation, no markdown f
 
 Query rules:
 - Use SQLite syntax (LIMIT, strftime(), date()).
+- Never show ID columns in the result (customer_id, product_id, invoice_id, invoice_item_id,
+  or any column ending in _id). Use them only inside JOIN, WHERE and GROUP BY.
+- Instead of IDs, show readable columns: first_name and last_name for customers,
+  product_name for products, invoice_date and total for invoices.
+- Never use SELECT *. Always list the columns to show, leaving out the ID columns.
 - Compare text case-insensitively where it makes sense, for example LOWER(country) = 'brazil'.
 - Give calculated columns readable names with AS, and round money to 2 decimals.
 - "Total spend" of a customer means the sum of invoices.total for that customer.

@@ -79,8 +79,7 @@ def run_agent() -> None:
     connection = connect_read_only()
 
     print("=== SQL Query Agent ===")
-    print("Sample database: customers, products, invoices, invoice_items")
-    print("Ask your question in plain English. Type 'exit' to quit.\n")
+    print('Hi there! I can answer questions about the database in natural language. I will generate SQL queries to get the answer, but I cannot modify the database (insert, update or delete).\n')
 
     while True:
         question = input("You: ").strip()
