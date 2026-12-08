@@ -8,3 +8,8 @@ __pycache__/
 
 # Built database file (recreated from db_api/data/sample_db.sql)
 db_api/data/*.db
+
+# Local documentation (not pushed)
+GITHUB_GUIDE.html
+PROJECT_DOCUMENTATION.html
+venv/

@@ -3,3 +3,5 @@ python-dotenv
 streamlit
 requests
 pytest
+fastapi
+uvicorn
